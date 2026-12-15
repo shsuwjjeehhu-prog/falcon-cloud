@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falcon Cloud</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:25px;border-bottom:1px solid #253047}
+.logo{font-size:25px;font-weight:bold;color:#67e8f9}
+main{max-width:850px;margin:auto;padding:35px 20px}
+.tag{color:#67e8f9;font-size:13px}
+h1{font-size:38px;margin:12px 0}
+p{color:#9caec5;line-height:1.6}
+.card{background:#111b2c;border:1px solid #26364d;border-radius:14px;padding:23px;margin-top:25px}
+button{background:#67e8f9;color:#07111c;border:0;border-radius:8px;padding:13px 20px;font-weight:bold}
+input{background:#080d18;border:1px solid #334155;padding:12px;color:white;border-radius:8px;width:100%;margin:12px 0}
+footer{text-align:center;padding:30px;color:#64748b}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ FALCON CLOUD</div></header>
+<main>
+<div class="tag">THE NEXT GENERATION CLOUD</div>
+<h1>Your ideas.<br>Your infrastructure.</h1>
+<p>Build, deploy and scale applications with Falcon Cloud. Our journey to building an independent cloud platform starts here.</p>
+<div class="card">
+<h2>Developer Console</h2>
+<p>Your cloud journey begins with a project.</p>
+<input id="project" placeholder="Enter project name">
+<button onclick="createProject()">Create Project</button>
+<p id="result"></p>
+</div>
+<div class="card">
+<h3>Our vision</h3>
+<p>Simple tools. Powerful infrastructure. A new cloud ecosystem.</p>
+</div>
+</main>
+<footer>Falcon Cloud © 2026 · Built for the future</footer>
+<script>
+function createProject(){
+let name=document.getElementById('project').value.trim();
+if(!name){document.getElementById('result').innerText='Enter a project name first.';return;}
+document.getElementById('result').innerText='Project '+name+' created in this demo!';
+}
+</script>
+</body>
+</html>
