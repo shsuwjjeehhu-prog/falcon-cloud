@@ -3,48 +3,114 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Falcon Cloud</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:25px;border-bottom:1px solid #253047}
-.logo{font-size:25px;font-weight:bold;color:#67e8f9}
-main{max-width:850px;margin:auto;padding:35px 20px}
+header{padding:24px;border-bottom:1px solid #253047}
+.logo{font-size:24px;font-weight:bold;color:#67e8f9}
+main{max-width:850px;margin:auto;padding:30px 20px}
 .tag{color:#67e8f9;font-size:13px}
-h1{font-size:38px;margin:12px 0}
+h1{font-size:38px}
 p{color:#9caec5;line-height:1.6}
-.card{background:#111b2c;border:1px solid #26364d;border-radius:14px;padding:23px;margin-top:25px}
-button{background:#67e8f9;color:#07111c;border:0;border-radius:8px;padding:13px 20px;font-weight:bold}
-input{background:#080d18;border:1px solid #334155;padding:12px;color:white;border-radius:8px;width:100%;margin:12px 0}
+.card{background:#111b2c;border:1px solid #26364d;border-radius:14px;padding:22px;margin-top:22px}
+input{width:100%;padding:14px;background:#080d18;border:1px solid #334155;border-radius:8px;color:white;margin:12px 0}
+button{padding:12px 18px;border:0;border-radius:8px;background:#67e8f9;color:#07111c;font-weight:bold;cursor:pointer}
+.delete{background:#ff7373;margin-top:12px}
+.project{border-top:1px solid #334155;padding:16px 0}
+small{color:#94a3b8;word-break:break-all}
 footer{text-align:center;padding:30px;color:#64748b}
 </style>
 </head>
 <body>
 <header><div class="logo">✦ FALCON CLOUD</div></header>
 <main>
-<div class="tag">THE NEXT GENERATION CLOUD</div>
+<div class="tag">YOUR CLOUD JOURNEY STARTS HERE</div>
 <h1>Your ideas.<br>Your infrastructure.</h1>
-<p>Build, deploy and scale applications with Falcon Cloud. Our journey to building an independent cloud platform starts here.</p>
+<p>Build, deploy and scale applications with Falcon Cloud.</p>
+
 <div class="card">
 <h2>Developer Console</h2>
-<p>Your cloud journey begins with a project.</p>
-<input id="project" placeholder="Enter project name">
-<button onclick="createProject()">Create Project</button>
-<p id="result"></p>
+<p>Create and manage your demo projects.</p>
+<input id="projectName" placeholder="Enter project name">
+<button onclick="createProject()">+ Create Project</button>
+<p id="message"></p>
 </div>
+
 <div class="card">
-<h3>Our vision</h3>
+<h2>Your Projects</h2>
+<div id="projects"></div>
+</div>
+
+<div class="card">
+<h3>Falcon Cloud Vision</h3>
 <p>Simple tools. Powerful infrastructure. A new cloud ecosystem.</p>
 </div>
 </main>
-<footer>Falcon Cloud © 2026 · Built for the future</footer>
+<footer>Falcon Cloud © 2026</footer>
+
 <script>
-function createProject(){
-let name=document.getElementById('project').value.trim();
-if(!name){document.getElementById('result').innerText='Enter a project name first.';return;}
-document.getElementById('result').innerText='Project '+name+' created in this demo!';
+const KEY="falcon_projects_v1";
+let projects=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(projects));
+render();
 }
+
+function createProject(){
+let input=document.getElementById("projectName");
+let name=input.value.trim();
+
+if(!name){
+document.getElementById("message").textContent="Enter a project name.";
+return;
+}
+
+let project={
+id:"fc_"+Math.random().toString(36).slice(2,10),
+name:name,
+created:new Date().toLocaleString()
+};
+
+projects.push(project);
+save();
+input.value="";
+document.getElementById("message").textContent="Demo project created!";
+}
+
+function deleteProject(id){
+projects=projects.filter(p=>p.id!==id);
+save();
+}
+
+function render(){
+let box=document.getElementById("projects");
+
+if(!projects.length){
+box.innerHTML="<p>No projects yet. Create your first project above.</p>";
+return;
+}
+
+box.innerHTML=projects.map(p=>`
+<div class="project">
+<h3>${escapeHTML(p.name)}</h3>
+<small>Project ID: ${p.id}</small>
+<p>Created: ${p.created}</p>
+<button class="delete" onclick="deleteProject('${p.id}')">Delete Project</button>
+</div>
+`).join("");
+}
+
+function escapeHTML(text){
+return text.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+render();
 </script>
 </body>
 </html>
